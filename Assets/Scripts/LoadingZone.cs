@@ -29,7 +29,7 @@ public class LoadingZone : MonoBehaviour
 
         if (HasProduct)
         {
-            _loader.TryLoad(_product);
+            _loader.TryLoad(_product, this);
         }
     }
 
@@ -52,5 +52,10 @@ public class LoadingZone : MonoBehaviour
     public Product GetProduct()
     {
         return _product;
+    }
+
+    public Color GetColor()
+    {
+        return GetComponent<SpriteRenderer>().color;
     }
 }
