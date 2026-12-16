@@ -11,6 +11,11 @@ public class Health : MonoBehaviour
 
     private void Awake()
     {
+        Init();
+    }
+
+    public void Init()
+    {
         _value = _maxValue;
     }
 
@@ -27,11 +32,16 @@ public class Health : MonoBehaviour
         if (_value > 0)
         {
             _value--;
-            
+
             if (_value == 0)
             {
                 Died?.Invoke();
             }
         }
+    }
+
+    public int GetValue()
+    {
+        return _value;
     }
 }
